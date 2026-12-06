@@ -63,8 +63,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Nessun -G: CMake usa la versione di Visual Studio installata sul runner
       - name: Configure
-        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+        run: cmake -B build -A x64
 
       - name: Build (VST3 + Standalone, x64)
         run: cmake --build build --config Release --target Driftfield_VST3 Driftfield_Standalone --parallel 4
